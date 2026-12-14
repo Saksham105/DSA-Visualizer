@@ -30,8 +30,11 @@ public class JTreeMapController {
         this.treeMapService = new TracedJTreeMapService(repository, recorder);
     }
 
-    @PostMapping("/saveOperations")
-    public boolean saveOperations(@RequestBody ExecutionRequest<JTreeMapOperation> request) {
+    @PostMapping("/overwriteOperations")
+    public boolean overwriteOperations(@RequestBody ExecutionRequest<JTreeMapOperation> request) {
+        if(!treeMapService.deleteAllOperations())
+            return false;
+
         for(JTreeMapOperation op : request.getOperations()) {
             treeMapService.saveOperation(op);
         }

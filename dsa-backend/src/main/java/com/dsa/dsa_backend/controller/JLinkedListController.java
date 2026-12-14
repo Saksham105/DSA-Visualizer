@@ -31,8 +31,11 @@ public class JLinkedListController {
         this.linkedListService = new TracedJLinkedListService(repository, recorder);
     }
 
-    @PostMapping("/saveOperations")
-    public boolean saveOperations(@RequestBody ExecutionRequest<JLinkedListOperation> request) {
+    @PostMapping("/overwriteOperations")
+    public boolean overwriteOperations(@RequestBody ExecutionRequest<JLinkedListOperation> request) {
+        if(!linkedListService.deleteAllOperations())
+            return false;
+
         for(JLinkedListOperation op : request.getOperations()) {
             linkedListService.saveOperation(op);
         }

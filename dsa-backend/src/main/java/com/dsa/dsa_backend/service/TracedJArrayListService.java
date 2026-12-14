@@ -6,7 +6,6 @@ import java.util.Map;
 
 import com.dsa.collections.linear.JArrayList;
 import com.dsa.dsa_backend.model.JArrayListOperation;
-import com.dsa.dsa_backend.model.Operation;
 import com.dsa.dsa_backend.model.StepRecorder;
 import com.dsa.dsa_backend.model.StepType;
 import com.dsa.dsa_backend.repository.JArrayListRepository;
@@ -33,6 +32,12 @@ public class TracedJArrayListService {
     // call once to get all stored operations
     public List<JArrayListOperation> getAllOperations() {
         return repository.findAll();
+    }
+
+    // call once to delete all stored data
+    public boolean deleteAllOperations() {
+        repository.deleteAll();
+        return true;
     }
 
     private List<Object> snapshot() {

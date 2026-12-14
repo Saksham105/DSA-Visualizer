@@ -31,8 +31,11 @@ public class JArrayListController {
         this.arrayListService = new TracedJArrayListService(repository, recorder);
     }
 
-    @PostMapping("/saveOperations") // POST localhost:8080/api/arraylist/saveOperations
-    public boolean saveOperations(@RequestBody ExecutionRequest<JArrayListOperation> request) {
+    @PostMapping("/overwriteOperations") // POST localhost:8080/api/arraylist/saveOperations
+    public boolean overwriteOperations(@RequestBody ExecutionRequest<JArrayListOperation> request) {
+        if(!arrayListService.deleteAllOperations())
+            return false;
+
         for(JArrayListOperation op : request.getOperations()) {
             arrayListService.saveOperation(op);
         }

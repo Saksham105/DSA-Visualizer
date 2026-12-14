@@ -31,8 +31,11 @@ public class JStackController {
         this.stackService = new TracedJStackService(repository, recorder);
     }
 
-    @PostMapping("/saveOperations")
-    public boolean saveOperations(@RequestBody ExecutionRequest<JStackOperation> request) {
+    @PostMapping("/overwriteOperations")
+    public boolean overwriteOperations(@RequestBody ExecutionRequest<JStackOperation> request) {
+        if(!stackService.deleteAllOperations())
+            return false;
+
         for(JStackOperation op : request.getOperations()) {
             stackService.saveOperation(op);
         }

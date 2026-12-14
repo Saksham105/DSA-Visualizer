@@ -5,7 +5,9 @@ import java.util.List;
 import java.util.Map;
 
 import com.dsa.collections.linear.JHashSet;
-import com.dsa.dsa_backend.model.*;
+import com.dsa.dsa_backend.model.JHashSetOperation;
+import com.dsa.dsa_backend.model.StepRecorder;
+import com.dsa.dsa_backend.model.StepType;
 import com.dsa.dsa_backend.repository.JHashSetRepository;
 
 public class TracedJHashSetService {
@@ -30,6 +32,12 @@ public class TracedJHashSetService {
     // call once to get all stored operations
     public List<JHashSetOperation> getAllOperations() {
         return repository.findAll();
+    }
+
+    // call once to delete all stored data
+    public boolean deleteAllOperations() {
+        repository.deleteAll();
+        return true;
     }
 
     private List<Object> snapshot() {

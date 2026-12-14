@@ -33,6 +33,12 @@ public class TracedJStackService {
         return repository.findAll();
     }
 
+    // call once to delete all stored data
+    public boolean deleteAllOperations() {
+        repository.deleteAll();
+        return true;
+    }
+
     private List<Object> snapshot() {
         List<Object> updated_list = new ArrayList<>();
 

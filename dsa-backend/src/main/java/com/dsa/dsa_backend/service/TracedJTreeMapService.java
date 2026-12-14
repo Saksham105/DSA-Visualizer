@@ -32,6 +32,12 @@ public class TracedJTreeMapService {
         return repository.findAll();
     }
 
+    // call once to delete all stored data
+    public boolean deleteAllOperations() {
+        repository.deleteAll();
+        return true;
+    }
+
     private List<Object> snapshot() {
         List<Object> preorder = new ArrayList<>(map.getPreorder());
         return preorder;

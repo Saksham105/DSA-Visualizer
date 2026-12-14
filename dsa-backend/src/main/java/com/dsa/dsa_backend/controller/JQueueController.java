@@ -31,8 +31,11 @@ public class JQueueController {
         this.queueService = new TracedJQueueService(repository, recorder);
     }
 
-    @PostMapping("/saveOperations")
-    public boolean saveOperations(@RequestBody ExecutionRequest<JQueueOperation> request) {
+    @PostMapping("/overwriteOperations")
+    public boolean overwriteOperations(@RequestBody ExecutionRequest<JQueueOperation> request) {
+        if(!queueService.deleteAllOperations())
+            return false;
+
         for(JQueueOperation op : request.getOperations()) {
             queueService.saveOperation(op);
         }

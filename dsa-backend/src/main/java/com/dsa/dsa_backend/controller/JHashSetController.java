@@ -30,8 +30,11 @@ public class JHashSetController {
         this.hashSetService = new TracedJHashSetService(repository, recorder);
     }
 
-    @PostMapping("/saveOperations")
-    public boolean saveOperations(@RequestBody ExecutionRequest<JHashSetOperation> request) {
+    @PostMapping("/overwriteOperations")
+    public boolean overwriteOperations(@RequestBody ExecutionRequest<JHashSetOperation> request) {
+        if(!hashSetService.deleteAllOperations())
+            return false;
+
         for(JHashSetOperation op : request.getOperations()) {
             hashSetService.saveOperation(op);
         }
