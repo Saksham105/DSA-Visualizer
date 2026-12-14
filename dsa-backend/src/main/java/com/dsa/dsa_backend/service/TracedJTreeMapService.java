@@ -5,16 +5,31 @@ import java.util.List;
 import java.util.Map;
 
 import com.dsa.collections.associative.JTreeMap;
-import com.dsa.dsa_backend.model.StepRecorder;
-import com.dsa.dsa_backend.model.StepType;
+import com.dsa.dsa_backend.model.*;
+import com.dsa.dsa_backend.repository.JTreeMapRepository;
 
-public class TracedJTreeMap {
-    private JTreeMap<Integer, String> map;
-    private StepRecorder recorder;
+public class TracedJTreeMapService {
+    private final JTreeMap<Integer, String> map;
+    private final StepRecorder recorder;
+    private final JTreeMapRepository repository;
 
-    public TracedJTreeMap(StepRecorder recorder) {
+    public TracedJTreeMapService(JTreeMapRepository repository, StepRecorder recorder) {
+        this.repository = repository;
         this.map = new JTreeMap<>();
         this.recorder = recorder;
+    }
+
+    /**
+     * Database related functions
+     */
+    // call once to store one operation
+    public JTreeMapOperation saveOperation(JTreeMapOperation op) {
+        return repository.save(op);
+    }
+
+    // call once to get all stored operations
+    public List<JTreeMapOperation> getAllOperations() {
+        return repository.findAll();
     }
 
     private List<Object> snapshot() {

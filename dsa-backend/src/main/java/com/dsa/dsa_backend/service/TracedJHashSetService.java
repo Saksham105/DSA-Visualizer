@@ -5,17 +5,31 @@ import java.util.List;
 import java.util.Map;
 
 import com.dsa.collections.linear.JHashSet;
-import com.dsa.dsa_backend.model.StepRecorder;
-import com.dsa.dsa_backend.model.StepType;
+import com.dsa.dsa_backend.model.*;
+import com.dsa.dsa_backend.repository.JHashSetRepository;
 
-public class TracedJHashSet {
-    
-    private JHashSet<Integer> hashSet;
-    private StepRecorder recorder;
+public class TracedJHashSetService {
+    private final JHashSet<Integer> hashSet;
+    private final StepRecorder recorder;
+    private final JHashSetRepository repository;
 
-    public TracedJHashSet(StepRecorder recorder) {
+    public TracedJHashSetService(JHashSetRepository repository, StepRecorder recorder) {
+        this.repository = repository;
         this.hashSet = new JHashSet<>();
         this.recorder = recorder;
+    }
+
+    /**
+     * Database related functions
+     */
+    // call once to store one operation
+    public JHashSetOperation saveOperation(JHashSetOperation op) {
+        return repository.save(op);
+    }
+
+    // call once to get all stored operations
+    public List<JHashSetOperation> getAllOperations() {
+        return repository.findAll();
     }
 
     private List<Object> snapshot() {

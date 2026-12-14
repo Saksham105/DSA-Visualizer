@@ -5,12 +5,35 @@ import java.util.List;
 import java.util.Map;
 
 import com.dsa.collections.linear.JArrayList;
+import com.dsa.dsa_backend.model.JArrayListOperation;
+import com.dsa.dsa_backend.model.Operation;
 import com.dsa.dsa_backend.model.StepRecorder;
 import com.dsa.dsa_backend.model.StepType;
+import com.dsa.dsa_backend.repository.JArrayListRepository;
 
-public class TracedJArrayList {
+public class TracedJArrayListService {
     private final JArrayList<Integer> list;
     private final StepRecorder recorder;
+    private final JArrayListRepository repository;
+
+    public TracedJArrayListService(JArrayListRepository repository, StepRecorder recorder) {
+        this.repository = repository;
+        this.list = new JArrayList<>();
+        this.recorder = recorder;
+    }
+
+    /**
+     * Database related functions
+     */
+    // call once to store one operation
+    public JArrayListOperation saveOperation(JArrayListOperation op) {
+        return repository.save(op);
+    }
+
+    // call once to get all stored operations
+    public List<JArrayListOperation> getAllOperations() {
+        return repository.findAll();
+    }
 
     private List<Object> snapshot() {
         List<Object> updated_list = new ArrayList<>();
@@ -19,11 +42,6 @@ public class TracedJArrayList {
             updated_list.add(list.get(i));
 
         return updated_list;
-    }
-
-    public TracedJArrayList(StepRecorder recorder) {
-        this.list = new JArrayList<>();
-        this.recorder = recorder;
     }
 
     /**

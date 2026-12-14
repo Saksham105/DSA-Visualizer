@@ -6,12 +6,32 @@ import java.util.Map;
 
 import com.dsa.collections.exceptions.StackEmptyException;
 import com.dsa.collections.linear.JStack;
-import com.dsa.dsa_backend.model.StepRecorder;
-import com.dsa.dsa_backend.model.StepType;
+import com.dsa.dsa_backend.model.*;
+import com.dsa.dsa_backend.repository.JStackRepository;
 
-public class TracedJStack {
+public class TracedJStackService {
     private final JStack<Integer> stack;
     private final StepRecorder recorder;
+    private final JStackRepository repository;
+
+    public TracedJStackService(JStackRepository repository, StepRecorder recorder) {
+        this.repository = repository;
+        this.stack = new JStack<>();
+        this.recorder = recorder;
+    }
+
+    /**
+     * Database related functions
+     */
+    // call once to store one operation
+    public JStackOperation saveOperation(JStackOperation op) {
+        return repository.save(op);
+    }
+
+    // call once to get all stored operations
+    public List<JStackOperation> getAllOperations() {
+        return repository.findAll();
+    }
 
     private List<Object> snapshot() {
         List<Object> updated_list = new ArrayList<>();
@@ -20,11 +40,6 @@ public class TracedJStack {
             updated_list.add(stack.get(i));
 
         return updated_list;
-    }
-
-    public TracedJStack(StepRecorder recorder) {
-        this.stack = new JStack<>();
-        this.recorder = recorder;
     }
 
     public boolean push(int element) {

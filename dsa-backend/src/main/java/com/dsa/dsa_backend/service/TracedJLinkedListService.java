@@ -6,14 +6,33 @@ import java.util.Map;
 
 import com.dsa.collections.exceptions.ListEmptyException;
 import com.dsa.collections.linear.JLinkedList;
-import com.dsa.dsa_backend.model.StepRecorder;
-import com.dsa.dsa_backend.model.StepType;
+import com.dsa.dsa_backend.model.*;
+import com.dsa.dsa_backend.repository.JLinkedListRepository;
 
-
-public class TracedJLinkedList {
-
+public class TracedJLinkedListService {
     private final JLinkedList<Integer> list;
     private final StepRecorder recorder;
+    private final JLinkedListRepository repository;
+
+    public TracedJLinkedListService(JLinkedListRepository repository, StepRecorder recorder) {
+        this.repository = repository;
+        this.list = new JLinkedList<>();
+        this.recorder = recorder;
+
+    }
+
+    /**
+     * Database related functions
+     */
+    // call once to store one operation
+    public JLinkedListOperation saveOperation(JLinkedListOperation op) {
+        return repository.save(op);
+    }
+
+    // call once to get all stored operations
+    public List<JLinkedListOperation> getAllOperations() {
+        return repository.findAll();
+    }
 
     private List<Object> snapshot() {
         List<Object> updated_list = new ArrayList<>();
@@ -22,13 +41,6 @@ public class TracedJLinkedList {
             updated_list.add(list.get(i));
 
         return updated_list;
-    }
-
-    public TracedJLinkedList(StepRecorder recorder) {
-
-        this.list = new JLinkedList<>();
-        this.recorder = recorder;
-
     }
 
     //CRUD operations 

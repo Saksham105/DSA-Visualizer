@@ -6,13 +6,32 @@ import java.util.Map;
 
 import com.dsa.collections.exceptions.ListEmptyException;
 import com.dsa.collections.linear.JLinkedQueue;
-import com.dsa.dsa_backend.model.StepRecorder;
-import com.dsa.dsa_backend.model.StepType;
+import com.dsa.dsa_backend.model.*;
+import com.dsa.dsa_backend.repository.JQueueRepository;
 
-public class TracedJQueue {
-
+public class TracedJQueueService {
     private final JLinkedQueue<Integer> queue;
     private final StepRecorder recorder;
+    private final JQueueRepository repository;
+
+    public TracedJQueueService(JQueueRepository repository, StepRecorder recorder) {
+        this.repository = repository;
+        this.queue = new JLinkedQueue<>();
+        this.recorder = recorder;
+    }
+
+    /**
+     * Database related functions
+     */
+    // call once to store one operation
+    public JQueueOperation saveOperation(JQueueOperation op) {
+        return repository.save(op);
+    }
+
+    // call once to get all stored operations
+    public List<JQueueOperation> getAllOperations() {
+        return repository.findAll();
+    }
 
     private List<Object> snapshot() {
         List<Object> updated_list = new ArrayList<>();
@@ -21,11 +40,6 @@ public class TracedJQueue {
             updated_list.add(queue.get(i));
 
         return updated_list;
-    }
-
-    public TracedJQueue(StepRecorder recorder) {
-        this.queue = new JLinkedQueue<>();
-        this.recorder = recorder;
     }
 
     //Enqueue, dequeue, peek, 
