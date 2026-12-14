@@ -25,3 +25,17 @@ export async function executeOperations(endpointPath, operations) {
 
   return response.json()
 }
+
+export async function loadDefaultOperations(endpointPath) {
+  const response = await fetch(`${BASE_URL}${endpointPath}`, {
+    method: 'GET',
+    headers: { 'Content-Type': 'application/json' },
+  })
+
+  if (!response.ok) {
+    const message = await response.text().catch(() => response.statusText)
+    throw new Error(`Request failed (${response.status}): ${message}`)
+  }
+
+  return response.json()
+}

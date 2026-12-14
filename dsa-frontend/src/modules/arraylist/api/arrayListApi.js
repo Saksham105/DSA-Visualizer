@@ -1,6 +1,7 @@
-import { executeOperations } from '../../../shared/api/client.js'
+import { executeOperations, loadDefaultOperations } from '../../../shared/api/client.js'
 
 const ENDPOINT = '/api/arraylist/execute'
+const DEFAULT_OPERATIONS_ENDPOINT = '/api/arraylist/getAllOperations'
 
 /**
  * @param {{name: string, arguments: number[]}[]} operations
@@ -8,4 +9,8 @@ const ENDPOINT = '/api/arraylist/execute'
  */
 export function executeArrayListOperations(operations) {
   return executeOperations(ENDPOINT, operations)
+}
+
+export function fetchDefaultOperations() {
+  return loadDefaultOperations(DEFAULT_OPERATIONS_ENDPOINT)
 }

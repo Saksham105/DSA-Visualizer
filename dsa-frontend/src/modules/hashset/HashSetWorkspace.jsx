@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import OutputWindow from './components/OutputWindow.jsx'
 import { hashSetOperations } from './config/operationsConfig.js'
-import { executeHashSetOperations } from './api/hashSetApi.js'
+import { executeHashSetOperations, fetchDefaultOperations } from './api/hashSetApi.js'
 import OperationPicker from '../../shared/components/OperationPicker.jsx'
 import PlaybackControls from '../../shared/components/PlaybackControls.jsx'
 import OperationQueueList from '../../shared/components/OperationQueueList.jsx'
@@ -14,6 +14,7 @@ export default function HashSetWorkspace({ onBack }) {
   const [trace, setTrace] = useState(null)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState(null)
+  const [isLoadingDefaults, setIsLoadingDefaults] = useState(false)
 
   const player = useStepPlayer(trace?.steps ?? null)
   const currentStepData = trace?.steps?.[player.currentStep] ?? null
@@ -38,6 +39,31 @@ export default function HashSetWorkspace({ onBack }) {
       setError(err.message ?? 'Something went wrong talking to the backend.')
     } finally {
       setIsLoading(false)
+    }
+  }
+
+  async function handleLoadDefaults() {
+    setError(null)
+    setIsLoadingDefaults(true)
+
+    try {
+      const operations = await fetchDefaultOperations()
+
+      if (!Array.isArray(operations)) {
+        throw new Error('Invalid response: expected an array of operations.')
+      }
+
+      const formattedOperations = operations.map((op) => ({
+        name: op.name,
+        arguments: op.arguments ?? [],
+      }))
+
+      setQueue(formattedOperations)
+
+    } catch (err) {
+      setError(err.message ?? 'Failed to load default operations.')
+    } finally {
+      setIsLoadingDefaults(false)
     }
   }
 
@@ -78,8 +104,10 @@ export default function HashSetWorkspace({ onBack }) {
       <BackExecuteBar
         onBack={onBack}
         onExecute={handleExecute}
+        onLoadDefaults={handleLoadDefaults}
         isExecuteDisabled={queue.length === 0}
         isLoading={isLoading}
+        isLoadingDefaults={isLoadingDefaults}
       />
     </div>
   )
