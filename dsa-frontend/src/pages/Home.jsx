@@ -1,5 +1,11 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import ArrayIllustration from '../components/illustrations/ArrayIllustration.jsx'
+import LinkedListIllustration from '../components/illustrations/LinkedListIllustration.jsx'
+import StackIllustration from '../components/illustrations/StackIllustration.jsx'
+import QueueIllustration from '../components/illustrations/QueueIllustration.jsx'
+import HashSetIllustration from '../components/illustrations/HashSetIllustration.jsx'
+import TreeMapIllustration from '../components/illustrations/TreeMapIllustration.jsx'
 
 const STRUCTURES = [
   { id: 'arraylist', label: 'Array', number: 1, ready: true },
@@ -59,10 +65,10 @@ export default function Home({ onSelect }) {
       </header>
 
       <section>
-        <p className="mb-3 font-mono text-[11px] uppercase tracking-wide text-mist-400">
-          Data Structures
+        <p className="mb-1 font-mono text-[11px] uppercase tracking-wide text-mist-400">
+          Data Structures:-
         </p>
-        <div className="grid grid-cols-2 gap-10">
+        <div className="grid grid-cols-2 gap-3">
           {STRUCTURES.map((s, i) => (
             <motion.button
               key={s.id}
@@ -70,7 +76,7 @@ export default function Home({ onSelect }) {
               onClick={() => s.ready && onSelect(s.id)}
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.05, duration: 0.3 }}
+              transition={{ delay: 0.05, duration: 0.1 }}
               whileHover={s.ready ? { y: -2 } : undefined}
               className={`group relative flex flex-col items-start gap-3 rounded-lg border p-4 text-left
                 transition-colors
@@ -80,14 +86,25 @@ export default function Home({ onSelect }) {
                     : 'border-graphite-700 bg-graphite-800/40 cursor-not-allowed'
                 }`}
             >
-              <span className="font-mono text-[11px] text-mist-400">{s.number}</span>
-              <span
-                className={`font-mono text-base font-semibold ${
-                  s.ready ? 'text-mist-100' : 'text-mist-400'
-                }`}
-              >
-                {s.label}
-              </span>
+              <div className="flex items-center gap-10">
+                <span className="font-mono text-[11px] text-mist-400">
+                  [{s.number}]
+                </span>
+                <span
+                  className={`font-mono text-base font-semibold ${
+                    s.ready ? 'text-mist-100' : 'text-mist-400'
+                  }`}
+                >
+                  {s.label}
+                </span>
+
+                {s.id === 'arraylist' && <ArrayIllustration />}
+                {s.id === 'linkedlist' && <LinkedListIllustration />}
+                {s.id === 'stack' && <StackIllustration />}
+                {s.id === 'queue' && <QueueIllustration />}
+                {s.id === 'hashset' && <HashSetIllustration />}
+                {s.id === 'treemap' && <TreeMapIllustration />}
+              </div>
               {!s.ready && (
                 <span className="font-mono text-[10px] uppercase tracking-wide text-mist-400">
                   coming soon
