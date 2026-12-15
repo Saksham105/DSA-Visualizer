@@ -62,7 +62,7 @@ export default function Home({ onSelect }) {
         <p className="mb-3 font-mono text-[11px] uppercase tracking-wide text-mist-400">
           Data Structures
         </p>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-10">
           {STRUCTURES.map((s, i) => (
             <motion.button
               key={s.id}
