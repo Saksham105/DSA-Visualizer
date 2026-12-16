@@ -10,6 +10,10 @@ const COLOR_CLASSES = {
 
 export default function NodeBox({ value, index, active, colorToken }) {
   const colors = active ? COLOR_CLASSES[colorToken] ?? COLOR_CLASSES['cell-shift'] : null
+  const address = `0x${(0x1000 + ((index * 73) % 256) * 0x10)
+    .toString(16)
+    .toUpperCase()
+    .padStart(4, '0')}`
 
   return (
     <motion.div
@@ -32,6 +36,10 @@ export default function NodeBox({ value, index, active, colorToken }) {
       >
         {value}
       </motion.div>
+
+      <span className="font-mono text-[10px] text-cell-shift tabular-nums">
+        {address}
+      </span>
     </motion.div>
   )
 }

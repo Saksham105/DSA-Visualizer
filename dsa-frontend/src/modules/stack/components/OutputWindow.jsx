@@ -13,6 +13,7 @@ const BADGE_TEXT_CLASSES = {
 export default function OutputWindow({ step }) {
   const snapshot = step?.snapshot ?? []
   const style = step ? getStepStyle(step.stepType) : null
+  const isFailed = step?.stepType === 'FAILED'
 
   // Last element in the snapshot is the top of the stack. Reverse for
   // display so the top renders visually at the top and the stack grows
@@ -48,8 +49,18 @@ export default function OutputWindow({ step }) {
         )}
       </div>
 
-      <div className="relative flex items-center gap-3 border-t border-graphite-600 bg-graphite-900/70 px-4 py-2.5">
-        <span className="inline-block h-2 w-2 flex-shrink-0 animate-pulse rounded-full bg-cell-success" />
+      {/* Console strip: step badge + description, terminal style */}
+      <div
+        className={`relative flex items-center gap-3 border-t px-4 py-2.5 transition-colors
+          ${isFailed
+            ? 'border-cell-danger bg-cell-danger/20'
+            : 'border-graphite-600 bg-graphite-900/70'
+          }`}
+      >
+        <span
+          className={`inline-block h-2 w-2 flex-shrink-0 animate-pulse rounded-full
+            ${isFailed ? 'bg-cell-danger' : 'bg-cell-success'}`}
+        />
         {step ? (
           <>
             <span

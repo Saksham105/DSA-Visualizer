@@ -15,6 +15,7 @@ const BADGE_TEXT_CLASSES = {
 export default function OutputWindow({ step }) {
   const snapshot = step?.snapshot ?? []
   const style = step ? getStepStyle(step.stepType) : null
+  const isFailed = step?.stepType === 'FAILED'
 
   return (
     <div className="relative overflow-hidden rounded-xl border border-graphite-600 bg-graphite-800/40">
@@ -29,7 +30,7 @@ export default function OutputWindow({ step }) {
           <AnimatePresence mode="popLayout">
             <div key="chain" className="flex items-center">
               <NullNode key="null-head" />
-              <NodeConnector key="conn-head" />
+              <NodeConnector key="conn-head" direction="left" />
               {snapshot.map((value, index) => (
                 <div key={index} className="flex items-center">
                   <NodeBox
@@ -38,7 +39,7 @@ export default function OutputWindow({ step }) {
                     active={step ? isHighlighted(index, step.highlightedIndices) : false}
                     colorToken={style?.color}
                   />
-                  <NodeConnector />
+                  <NodeConnector direction={index === snapshot.length - 1 ? 'right' : 'both'}/>
                 </div>
               ))}
               <NullNode key="null-tail" />
@@ -47,8 +48,18 @@ export default function OutputWindow({ step }) {
         )}
       </div>
 
-      <div className="relative flex items-center gap-3 border-t border-graphite-600 bg-graphite-900/70 px-4 py-2.5">
-        <span className="inline-block h-2 w-2 flex-shrink-0 animate-pulse rounded-full bg-cell-success" />
+      {/* Console strip: step badge + description, terminal style */}
+      <div
+        className={`relative flex items-center gap-3 border-t px-4 py-2.5 transition-colors
+          ${isFailed
+            ? 'border-cell-danger bg-cell-danger/20'
+            : 'border-graphite-600 bg-graphite-900/70'
+          }`}
+      >
+        <span
+          className={`inline-block h-2 w-2 flex-shrink-0 animate-pulse rounded-full
+            ${isFailed ? 'bg-cell-danger' : 'bg-cell-success'}`}
+        />
         {step ? (
           <>
             <span

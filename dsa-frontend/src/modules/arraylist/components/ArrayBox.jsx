@@ -19,6 +19,12 @@ export default function ArrayBox({ value, index, active, colorToken }) {
     ? COLOR_CLASSES[colorToken] ?? COLOR_CLASSES['cell-shift']
     : null
 
+  // Generate sequential hexadecimal addresses.
+  const address = `0x${(0x0080 + index * 4)
+    .toString(16)
+    .toUpperCase()
+    .padStart(4, '0')}`
+
   return (
     <motion.div
       layout
@@ -44,6 +50,11 @@ export default function ArrayBox({ value, index, active, colorToken }) {
       >
         {value}
       </motion.div>
+
+      {/* Element address */}
+      <span className="font-mono text-[10px] text-cell-shift tabular-nums">
+        {address}
+      </span>
     </motion.div>
   )
 }

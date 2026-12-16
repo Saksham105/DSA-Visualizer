@@ -21,8 +21,6 @@ public class JLinkedList<E> implements JList<E> {
         Node<E> next ;
         Node<E> prev;
 
-        
-        // confusing constructor parameter sequence -DONE
         public Node( Node<E> prev ,E data,  Node<E> next)
         {
           
@@ -39,7 +37,6 @@ public class JLinkedList<E> implements JList<E> {
         this.size = 0;
     }
 
-    // refer addAll()
     public JLinkedList(JCollection<?> c) {
 
 
@@ -106,14 +103,12 @@ public class JLinkedList<E> implements JList<E> {
     }
 
 
-    // change to ifficient - DONE
     @Override
     public boolean isEmpty()
     {
         return size==0;
     }
 
-    // implement boolean contains(Object o) - done
     @Override
     public boolean contains(Object o) throws com.dsa.collections.exceptions.ListEmptyException
     {
@@ -242,7 +237,7 @@ public class JLinkedList<E> implements JList<E> {
 
         for(Object i : arr)
         {
-            this.add((E)i);//TYPECASTING
+            this.add((E)i);
         }
 
         return true;
@@ -482,7 +477,6 @@ public class JLinkedList<E> implements JList<E> {
     @Override
     public void add(int index, E element)
     {
-        // update the size - DONE
         if(index == 0 )
         {
             addFirst(element);
@@ -556,7 +550,6 @@ public class JLinkedList<E> implements JList<E> {
         return null;
     }
 
-    // implement int indexOf(Object o) - DONE
     @Override
     public int indexOf(Object o) throws com.dsa.collections.exceptions.ListEmptyException
     {
@@ -582,8 +575,4 @@ public class JLinkedList<E> implements JList<E> {
         }
         return -1;
     }
-
-
-
-
 }

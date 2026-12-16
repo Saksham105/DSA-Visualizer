@@ -22,6 +22,10 @@ export default function SlotBox({ value, index, active, colorToken }) {
   const isEmpty = value === EMPTY
   const isDeleted = value === DELETED
   const colors = active && !isEmpty && !isDeleted ? COLOR_CLASSES[colorToken] ?? COLOR_CLASSES['cell-shift'] : null
+  const address = `0x${(0x0200 + index * 4)
+    .toString(16)
+    .toUpperCase()
+    .padStart(4, '0')}`
 
   return (
     <motion.div
@@ -58,6 +62,11 @@ export default function SlotBox({ value, index, active, colorToken }) {
           value
         )}
       </motion.div>
+
+      <span className="font-mono text-[10px] text-cell-shift tabular-nums">
+        {address}
+      </span>
+
     </motion.div>
   )
 }

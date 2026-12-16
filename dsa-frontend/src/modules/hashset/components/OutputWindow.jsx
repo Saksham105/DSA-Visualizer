@@ -15,6 +15,7 @@ const BADGE_TEXT_CLASSES = {
 export default function OutputWindow({ step, previousStep }) {
   const slots = step?.snapshot ?? []
   const style = step ? getStepStyle(step.stepType) : null
+  const isFailed = step?.stepType === 'FAILED'
 
   const filled = slots.filter((v) => v !== 'null' && v !== 'DEL').length
   const deleted = slots.filter((v) => v === 'DEL').length
@@ -67,8 +68,17 @@ export default function OutputWindow({ step, previousStep }) {
       </div>
 
       {/* Console strip: step badge + description, terminal style */}
-      <div className="relative flex items-center gap-3 border-t border-graphite-600 bg-graphite-900/70 px-4 py-2.5">
-        <span className="inline-block h-2 w-2 flex-shrink-0 animate-pulse rounded-full bg-cell-success" />
+      <div
+        className={`relative flex items-center gap-3 border-t px-4 py-2.5 transition-colors
+          ${isFailed
+            ? 'border-cell-danger bg-cell-danger/20'
+            : 'border-graphite-600 bg-graphite-900/70'
+          }`}
+      >
+        <span
+          className={`inline-block h-2 w-2 flex-shrink-0 animate-pulse rounded-full
+            ${isFailed ? 'bg-cell-danger' : 'bg-cell-success'}`}
+        />
         {step ? (
           <>
             <span

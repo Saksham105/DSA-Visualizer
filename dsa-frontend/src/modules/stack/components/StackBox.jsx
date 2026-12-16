@@ -10,6 +10,10 @@ const COLOR_CLASSES = {
 
 export default function StackBox({ value, index, active, colorToken, isTop }) {
   const colors = active ? COLOR_CLASSES[colorToken] ?? COLOR_CLASSES['cell-shift'] : null
+  const address = `0x${(0x0180 + index * 4)
+    .toString(16)
+    .toUpperCase()
+    .padStart(4, '0')}`
 
   return (
     <motion.div
@@ -38,6 +42,10 @@ export default function StackBox({ value, index, active, colorToken, isTop }) {
       >
         {value}
       </motion.div>
+
+      <span className="font-mono text-[10px] text-cell-shift tabular-nums">
+        {address}
+      </span>
 
       <span className="w-8 font-mono text-[11px] text-mist-400 tabular-nums">[{index}]</span>
     </motion.div>

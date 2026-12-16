@@ -48,11 +48,15 @@ Vite serves the application at its configured development port, `5173`, and forw
 - [DONE] beginner friendly names for each DS in frontend. (easy)
 - [DONE] backend layers. (medium)
 - [DONE] description ui change  (medium)
+- [DONE] remove all developement process related comments (linked ilst, queue) (medium)
+- [DONE] highlight failed case for each DS all ops.(medium)
+- [DONE] Database addition
+- [DONE] Deep understanding of project and Architecture
+- [DONE] dummy addresses to array, list, nodes.(medium)
+- separate documentation files/folder.(medium)
 - brief description  (medium)
-- remove all developement process related comments (linked ilst, queue) (medium)
-- highlight failed case for each DS all ops.(medium)
-- separate documentation files/folder.(hard)
-- dummy addresses to array, list, nodes.(medium)
-- Deep understanding of project and Architecture
-- Database addition
 - tree collision removing is not that easy. on hold. (HARD)
+
+### Shyamal inputs
+- ArrayList: GetValue -> Get Value By Index
+- [DONE] LinkedList: null <-> 10 <-> 20 <-> null 'null pointer linking handling'

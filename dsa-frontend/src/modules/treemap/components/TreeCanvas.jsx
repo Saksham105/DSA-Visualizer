@@ -46,6 +46,11 @@ export default function TreeCanvas({ step, colorToken }) {
         {nodes.map((n) => {
           const isOnPath = onPath.has(n.preIndex)
           const showValue = selectedKey === n.key
+          const address = `0x${(0x3000 + ((n.preIndex * 73) % 256) * 0x10)
+            .toString(16)
+            .toUpperCase()
+            .padStart(4, '0')}`
+
           return (
             <motion.g key={n.key} initial={false} animate={{ x: n.x - NODE / 2, y: n.y - NODE / 2 }} transition={MOVE}>
               <rect
@@ -63,8 +68,11 @@ export default function TreeCanvas({ step, colorToken }) {
               <text x={NODE / 2} y={NODE / 2} textAnchor="middle" dominantBaseline="central" fontSize="18" fontWeight="700" fill="white">
                 {n.key}
               </text>
+              <text x={NODE / 2} y={NODE + 16} textAnchor="middle" fontSize="10" fontFamily="monospace" fill="#60A5FA">
+                {address}
+              </text>
               {showValue && (
-                <text x={NODE / 2} y={NODE + 20} textAnchor="middle" fontSize="16" fill="#FFFFFF">
+                <text x={NODE / 2} y={NODE + 36} textAnchor="middle" fontSize="16" fill="#FFFFFF">
                   {n.value}
                 </text>
               )}
